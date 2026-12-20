@@ -1,7 +1,7 @@
 namespace event_tasklet;
 
 import std;
-import .internal.core;
+import .internal.event_tasklet_core;
 
 struct TaskletRunner {
     remaining_steps: i64 = 0,
@@ -31,7 +31,7 @@ fn run_one(r: TaskletRunner&, slice_budget: i64) -> StepOutcome {
     }
     let rem = r.remaining_steps;
     let done = rem <= slice_budget;
-    r.remaining_steps = core::consume_steps(rem, slice_budget);
+    r.remaining_steps = event_tasklet_core::consume_steps(rem, slice_budget);
     if done { r.completed += 1; } else { r.yields += 1; }
     return StepOutcome { ok: true, rc: 0, finished: done, remaining_after: r.remaining_steps };
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace event_tasklet_core;
 
 import std;
 
