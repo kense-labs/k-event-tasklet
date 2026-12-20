@@ -1,0 +1,8 @@
+{
+  "scope": "协作式微任务（tasklet）调度器，每次仅推进单个就绪任务一个时间片，耗尽预算时让出避免饥饿。",
+  "domain": "待运行微任务剩余步数 0..4 与单次切片预算 0..3 共 32 组协作推进校验。",
+  "mutant": [
+    "    let done = rem <= slice_budget;",
+    "    let done = rem < slice_budget;"
+  ]
+}
