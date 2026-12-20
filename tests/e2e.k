@@ -11,5 +11,7 @@ fn main() {
     let empty = event_tasklet::run_one(t, 2);
     assert(!empty.ok && empty.rc == 2);
     assert(event_tasklet::tasklet_diagnostic(empty.rc) == "no runnable tasklet pending");
+    let e1 = event_tasklet::run_one(t, 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
