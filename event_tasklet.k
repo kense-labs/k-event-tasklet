@@ -16,13 +16,13 @@ struct StepOutcome {
     remaining_after: i64  = 0,
 }
 
-fn tasklet_diagnostic(rc: i64) -> const u8[:] {
+inline fn tasklet_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid slice budget"; }
     return "no runnable tasklet pending";
 }
 
-fn run_one(r: TaskletRunner&, slice_budget: i64) -> StepOutcome {
+inline fn run_one(r: TaskletRunner&, slice_budget: i64) -> StepOutcome {
     if slice_budget <= 0 {
         return StepOutcome { ok: false, rc: 1, remaining_after: r.remaining_steps, .. };
     }
